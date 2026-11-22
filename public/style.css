@@ -1,0 +1,57 @@
+:root{--bg:#14171c;--bg2:#1f242c;--card:#262c36;--text:#eef1f5;--dim:#aab2be;--glow:#ffcc33;--glow2:#3d8bff;--line:#ffffff17}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 60%);color:var(--text);font:16px/1.75 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;min-height:100vh}
+a{color:var(--glow)}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(20,23,28,.93);border-bottom:1px solid var(--line);padding:.55rem .9rem;display:flex;flex-wrap:nowrap;gap:.5rem;align-items:center;justify-content:space-between}
+header.nav a{text-decoration:none;color:var(--dim)}
+header.nav a:hover{color:var(--glow)}
+header.nav .brand{min-width:0;font-weight:800;font-size:1.15rem;line-height:1.3;color:var(--glow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.nav a.brand:hover{color:#ffe07a}
+header.nav .brand .back{margin-right:.3rem}
+header.nav .langs{position:relative;flex:0 0 auto}
+header.nav .langs>summary{display:flex;align-items:center;gap:.3rem;list-style:none;cursor:pointer;white-space:nowrap;font-size:.88rem;color:var(--dim);border:1px solid #ffffff22;border-radius:999px;padding:.25rem .6rem}
+header.nav .langs>summary::-webkit-details-marker{display:none}
+header.nav .langs>summary::after{content:"\25BE";font-size:.8em;line-height:1}
+header.nav .langs>summary:hover,header.nav .langs[open]>summary{color:var(--glow);border-color:#ffffff44}
+header.nav .langs ul{position:absolute;right:0;top:calc(100% + .45rem);margin:0;padding:.3rem;list-style:none;min-width:8.5rem;background:var(--card);border:1px solid #ffffff22;border-radius:12px;box-shadow:0 12px 28px #00000080}
+header.nav .langs li{margin:0}
+header.nav .langs a{display:block;padding:.35rem .7rem;border-radius:8px;font-size:.9rem;white-space:nowrap}
+header.nav .langs a:hover{background:#ffffff14}
+@media (max-width:400px){header.nav{padding:.5rem .7rem}header.nav .brand{font-size:1.02rem}}
+main{max-width:720px;margin:0 auto;padding:0 1.1rem 3rem}
+.hero{text-align:center;padding:3.2rem 0 3rem}
+.squad{display:flex;justify-content:center;align-items:flex-end;gap:.4rem;margin:0 auto .2rem}
+.squad img{width:48px;height:60px;image-rendering:pixelated;filter:drop-shadow(0 4px 6px #0008)}
+.squad img.lead{width:64px;height:80px}
+.road{height:10px;margin:.4rem auto 0;max-width:340px;background:repeating-linear-gradient(90deg,var(--glow) 0 26px,transparent 26px 42px);border-radius:3px;opacity:.85}
+.lights{letter-spacing:.5rem;font-size:1.05rem;margin-top:1rem}
+.lights .r{color:#ff4d4d;text-shadow:0 0 10px #ff4d4d}.lights .y{color:var(--glow);text-shadow:0 0 10px var(--glow)}.lights .g{color:#3ddc84;text-shadow:0 0 10px #3ddc84}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:.5rem 0 .1rem;color:var(--glow);text-shadow:0 0 18px #ffcc3355;line-height:1.2}
+.en-title{font-size:.9rem;letter-spacing:.25rem;color:var(--glow2);font-weight:700;margin:0}
+.sub{font-size:.95rem;color:var(--dim);margin:.4rem 0 1rem}
+.lead{font-size:1.15rem}
+.badge{display:inline-flex;align-items:center;height:46px;padding:0 1.2rem;border-radius:999px;background:linear-gradient(135deg,var(--glow),#ffa726);color:#1b1300;font-weight:700}
+section{padding:2rem 0;border-top:1px solid var(--line);scroll-margin-top:4rem}
+h2{color:var(--glow);font-size:1.5rem;margin:0 0 .8rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .3rem}
+.card{background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin:.8rem 0;border-left:4px solid var(--glow2)}
+ul{padding-left:1.2rem}
+li{margin:.3rem 0}
+.note{font-size:.88rem;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:.85rem;padding:1.8rem 1rem 2.4rem;border-top:1px solid var(--line)}
+footer .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.4rem}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--glow)}
+footer p{margin:.45rem 0 0}
+footer .foot-copy{margin-top:.8rem;color:#7f8794}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.1rem .8rem;margin:.8rem 0 0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.shots figcaption{margin:.45rem 0 0;font-size:.82rem;line-height:1.5;color:var(--dim)}
+/* gap keeps the Google Play badge's required clear space (1/4 of its height) */
+.badges{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:center;margin-top:1.4rem}
+.store{display:inline-flex;align-items:center;line-height:0}
+.store img{display:block;height:60px;width:auto}
+.store:hover img{filter:brightness(1.08)}
+.badge-soon{background:none;border:1px solid #ffffff22;padding:0 calc(1.2rem - 1px);color:var(--dim);font-weight:600;font-size:.92rem;cursor:default}
