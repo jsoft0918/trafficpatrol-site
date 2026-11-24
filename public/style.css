@@ -55,3 +55,6 @@ footer .foot-copy{margin-top:.8rem;color:#7f8794}
 .store img{display:block;height:60px;width:auto}
 .store:hover img{filter:brightness(1.08)}
 .badge-soon{background:none;border:1px solid #ffffff22;padding:0 calc(1.2rem - 1px);color:var(--dim);font-weight:600;font-size:.92rem;cursor:default}
+.trailer{border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);line-height:0}
+.trailer video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media (max-width:600px){.trailer{max-width:360px;margin:0 auto}.trailer video{aspect-ratio:9/16}}
