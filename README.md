@@ -11,10 +11,10 @@
 - `public/style.css` 공용 스타일
 - `public/shots/` 스크린샷 540×960 (jpg + webp). 원본은 `LAWLESS_ROADS/Logs/stageshots14` 와 커리어 검증 캡처
 - `public/img/` 경찰 스프라이트 (원본 `LAWLESS_ROADS/Assets/Resources/officers`)
-- `public/app-ads.txt` AdMob 광고 인증 파일(퍼블리셔 한 줄만, 주석 금지). 도메인 루트에서 `text/plain` 으로 나간다(`nginx.conf`).
+- `public/app-ads.txt` AdMob 광고 인증 파일(퍼블리셔 한 줄만, 주석 금지). 도메인 루트에서 `text/plain` 으로 나간다(GitHub Pages 기본).
   구글은 **Play 스토어 등록정보의 "웹사이트" 칸에 적힌 도메인**의 루트를 크롤링하므로 그 칸에 `https://trafficpatrol.jsoftcorp.com` 을 꼭 적는다. 반영까지 24시간~7일.
-- `Dockerfile`, `nginx.conf`, `fly.toml` fly.io 설정 (앱 `trafficpatrol-site`, 도쿄, 놀 때 머신 정지, 256MB)
-- `.github/workflows/deploy.yml` `prod` 에 push 될 때만 배포
+- `public/CNAME` GitHub Pages 커스텀 도메인
+- `.github/workflows/deploy.yml` `prod` 에 push 될 때만 GitHub Pages 로 배포
 - `deploy-site.ps1` 배포 한 줄 진입점
 
 ## 고치는 법
@@ -27,7 +27,8 @@ Google Play 타겟 연령 **만 13세 이상**(한국 만 14세 이상), AdMob *
 
 ## 배포하는 법
 
-`main` 에서 `./deploy-site.ps1` 실행. 커밋·푸시 → `main`→`prod` PR 머지 → GitHub Actions 가 `flyctl deploy --remote-only` 로 배포.
+`main` 에서 `./deploy-site.ps1` 실행. 커밋·푸시 → `main`→`prod` PR 머지 → GitHub Actions 가 `public/` 을 GitHub Pages 에 올린다.
+DNS: Cloudflare 에서 `trafficpatrol` CNAME → `jsoft0918.github.io` (프록시 끔, DNS only).
 주소: https://trafficpatrol.jsoftcorp.com (개인정보처리방침 `/privacy.html`, 이용약관 `/terms.html`, 영어 `/en/privacy.html`)
 
 ## 출시 때 할 일

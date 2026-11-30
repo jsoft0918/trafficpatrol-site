@@ -1,4 +1,4 @@
-# 홈페이지 배포 한 줄 진입점: main 에 커밋·푸시 -> main to prod PR 머지 -> CI 가 fly.io 에 배포.
+# 홈페이지 배포 한 줄 진입점: main 에 커밋·푸시 -> main to prod PR 머지 -> CI 가 GitHub Pages 에 배포.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $repo = 'jsoft0918/trafficpatrol-site'
