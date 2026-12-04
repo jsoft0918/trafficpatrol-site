@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>교통순찰대</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">교통순찰대</a></header>
+<main>
+<div class="hero">
+<h1>교통순찰대</h1>
+<p class="lead">앱이 설치되어 있지 않은 것 같아요. 스토어에서 설치한 뒤 이 링크를 다시 열어 주세요.</p>
+<div class="badges"><a class="badge" id="android" href="https://play.google.com/store/apps/details?id=com.jsoftcorp.trafficpatrol">Google Play</a><span class="badge badge-soon">App Store 준비 중</span></div>
+<p class="lead"><a href="/">웹사이트로 이동</a></p>
+</div>
+</main>
+<script>
+(function(){
+var ua=navigator.userAgent||"";
+var IOS="";
+var PLAY="https://play.google.com/store/apps/details?id=com.jsoftcorp.trafficpatrol";
+var url=null;
+if(/Android/i.test(ua))url=PLAY;
+else if(/iPhone|iPad|iPod/i.test(ua)&&IOS)url=IOS;
+if(url)location.replace(url);
+})();
+</script>
+</body>
+</html>
