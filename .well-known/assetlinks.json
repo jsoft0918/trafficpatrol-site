@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common/handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jsoftcorp.trafficpatrol",
+      "sha256_cert_fingerprints": ["81:E4:C1:7E:A2:4B:0C:55:C5:B6:36:F5:5F:E9:29:E5:17:BA:D1:0F:1C:3F:14:53:9B:E4:E3:5C:21:46:E1:18"]
+    }
+  }
+]
