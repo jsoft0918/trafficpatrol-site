@@ -128,6 +128,17 @@
     play("clear");
   }
 
+  // 결과 공유: 휴대폰은 공유 창, 없으면 글과 주소를 복사한다
+  q(".share").addEventListener("click", function () {
+    var text = toy.dataset.share.replace("{n}", caught).replace("{r}", rankText().text), url = toy.dataset.url, b = this;
+    if (navigator.share) return navigator.share({ text: text, url: url }).catch(function () {});
+    navigator.clipboard.writeText(text + " " + url).then(function () {
+      var old = b.dataset.name || (b.dataset.name = b.textContent);
+      b.textContent = toy.dataset.copied;
+      setTimeout(function () { b.textContent = old; }, 1800);
+    }).catch(function () {});
+  });
+
   function frame(now) {
     if (!seen) { running = false; return; }
     var dt = Math.min(0.05, (now - last) / 1000);
