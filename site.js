@@ -1,27 +1,51 @@
 (function () {
   "use strict";
-  // 영상 두 개: 보일 때만 돌고, 소리는 한 번에 하나만 난다
-  var films = [];
-  document.querySelectorAll(".trailer, #short").forEach(function (box) {
-    var film = { v: box.querySelector("video"), b: box.querySelector(".sound") };
-    films.push(film);
-    film.b.addEventListener("click", function () {
-      var on = film.v.muted;
-      hush();
-      if (on) { mute(film, false); film.v.currentTime = 0; }
-      film.v.play();
-    });
+  // 영상 두 개는 늘 소리 없이, 보일 때만 돈다
+  document.querySelectorAll(".trailer video, #short video").forEach(function (v) {
+    v.muted = true;
     new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) film.v.play().catch(function () {});
-      else { mute(film, true); film.v.pause(); }
-    }, { threshold: 0.2 }).observe(film.v);
+      if (e[0].isIntersecting) v.play().catch(function () {}); else v.pause();
+    }, { threshold: 0.2 }).observe(v);
   });
-  function mute(film, on) {
-    film.v.muted = on;
-    film.b.textContent = on ? "🔇" : "🔊";
-    film.b.setAttribute("aria-label", on ? film.b.dataset.on : film.b.dataset.off);
-  }
-  function hush() { films.forEach(function (f) { mute(f, true); }); }
+
+  // 소리는 페이지 전체에 배경음악 하나. 오른쪽 아래 단추로 켜고 끈다 (끄면 게임 효과음도 안 난다)
+  var soundOn = false;
+  (function () {
+    var spots = document.querySelectorAll(".sound"), toyBox = document.querySelector("[data-audio]");
+    if (!spots.length || !toyBox) return;
+    var b = spots[0], bgm = new Audio(toyBox.dataset.audio + "bgm.mp3");
+    bgm.loop = true; bgm.preload = "none";
+    spots.forEach(function (x) { x.remove(); });
+    b.classList.add("float");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path class="horn" d="M3 9.2v5.6h3.8L12 19.4V4.6L6.8 9.2z"/><path class="wave" d="M15.3 8.8a4.6 4.6 0 0 1 0 6.4M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="cross" d="M15.6 9.2l5.6 5.6M21.2 9.2l-5.6 5.6"/></svg>';
+    document.body.appendChild(b);
+    function saved() { try { return localStorage.getItem("tp-sound"); } catch (e) { return null; } }
+    function save(v) { try { localStorage.setItem("tp-sound", v); } catch (e) {} }
+    function show(on) {
+      soundOn = on;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-label", on ? b.dataset.off : b.dataset.on);
+      b.title = on ? b.dataset.off : b.dataset.on;
+    }
+    function turn(on) {
+      show(on);
+      if (!on) { bgm.pause(); return; }
+      bgm.play().catch(function (e) { if (e.name === "NotAllowedError") show(false); });   // 브라우저가 막으면 꺼진 모양으로
+    }
+    b.addEventListener("click", function () { turn(!soundOn); save(soundOn ? "on" : "off"); });
+    // 브라우저는 방문자가 한 번 누르기 전에는 소리를 막는다. 처음 누를 때 켜고, 껐던 사람에게는 틀지 않는다
+    document.addEventListener("click", function first(e) {
+      if (b.contains(e.target)) { document.removeEventListener("click", first, true); return; }
+      if (e.target.closest("a:not([data-start]), summary")) return;   // 다른 곳으로 가는 누름
+      document.removeEventListener("click", first, true);
+      if (!soundOn && saved() !== "off") turn(true);
+    }, true);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) bgm.pause(); else if (soundOn) turn(true);
+    });
+    show(false);
+    if (saved() !== "off") turn(true);   // 허용된 브라우저에서는 바로
+  })();
 
   var toy = document.querySelector(".toy");
   if (!toy) return;
@@ -32,7 +56,7 @@
   var cars = [], wait, left, caught, wrong, combo, best, playing = false, counting = false, seen = false, running = false, last = 0;
   var snd = {}, go = startBox.querySelector("button"), cd = q(".toy-cd");
   ["tick", "start", "catch", "combo", "wrong", "clear"].forEach(function (n) { snd[n] = new Audio(toy.dataset.audio + n + ".mp3"); snd[n].preload = "none"; });
-  function play(n) { try { snd[n].currentTime = 0; } catch (e) {} snd[n].play().catch(function () {}); }
+  function play(n) { if (!soundOn) return; try { snd[n].currentTime = 0; } catch (e) {} snd[n].play().catch(function () {}); }
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function spawn(lane, x) {
@@ -87,7 +111,7 @@
   function ready() {
     if (playing || counting) return;
     counting = true;
-    hush();
+    document.body.classList.add("in-play");
     endBox.hidden = true; startBox.hidden = false;
     go.hidden = true; cd.hidden = false;
     var n = 3;
@@ -118,6 +142,7 @@
 
   function finish() {
     playing = false;
+    document.body.classList.remove("in-play");
     toy.classList.remove("hurry");
     var r = rankText();
     q(".toy-rank img").src = toy.dataset.img + "rank/" + (r.i + 1) + ".png";
@@ -194,5 +219,5 @@
     es.forEach(function (x) { near[x.isIntersecting ? "add" : "delete"](x.target); });
     sticky.hidden = near.size > 0;
   });
-  [toy].concat([].slice.call(big)).forEach(function (x) { io.observe(x); });
+  [toy, document.querySelector("footer")].concat([].slice.call(big)).forEach(function (x) { io.observe(x); });
 })();
