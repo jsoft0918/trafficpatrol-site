@@ -30,21 +30,26 @@
     function turn(on) {
       show(on);
       if (!on) { bgm.pause(); return; }
-      bgm.play().catch(function (e) { if (e.name === "NotAllowedError") show(false); });   // 브라우저가 막으면 꺼진 모양으로
+      bgm.play().catch(function (e) { if (e.name === "NotAllowedError" && bgm.paused) show(false); });   // 브라우저가 막으면 꺼진 모양으로
     }
-    b.addEventListener("click", function () { turn(!soundOn); save(soundOn ? "on" : "off"); });
-    // 브라우저는 방문자가 한 번 누르기 전에는 소리를 막는다. 처음 누를 때 켜고, 껐던 사람에게는 틀지 않는다
-    document.addEventListener("click", function first(e) {
-      if (b.contains(e.target)) { document.removeEventListener("click", first, true); return; }
-      if (e.target.closest("a:not([data-start]), summary")) return;   // 다른 곳으로 가는 누름
-      document.removeEventListener("click", first, true);
-      if (!soundOn && saved() !== "off") turn(true);
-    }, true);
+    b.addEventListener("click", function () { b.classList.remove("call"); turn(!soundOn); save(soundOn ? "on" : "off"); });
+    // 브라우저는 방문자가 손대기 전에는 소리를 막는다. 그래서 음악을 미리 받아 두고, 처음 손대는 순간(누르기·키보드) 바로 튼다. 껐던 사람에게는 틀지 않는다
+    var tries = ["pointerdown", "pointerup", "touchend", "keydown", "click"];
+    function first(e) {
+      if (!bgm.paused || saved() === "off") { stopTrying(); return; }
+      if (e.target.closest && (b.contains(e.target) || e.target.closest("a:not([data-start])"))) return;   // 단추는 제 일을 하고, 링크는 다른 곳으로 간다
+      turn(true);   // 이 손짓으로도 막히면 꺼진 모양으로 돌아가고, 다음 손짓에 다시 해 본다
+    }
+    function stopTrying() { tries.forEach(function (t) { document.removeEventListener(t, first, true); }); }
+    tries.forEach(function (t) { document.addEventListener(t, first, true); });
+    bgm.addEventListener("playing", function () { b.classList.remove("call"); stopTrying(); });
+    function fetchAhead() { if (saved() !== "off" && bgm.paused) { bgm.preload = "auto"; bgm.load(); } }
+    if (document.readyState === "complete") fetchAhead(); else window.addEventListener("load", fetchAhead);
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) bgm.pause(); else if (soundOn) turn(true);
     });
     show(false);
-    if (saved() !== "off") turn(true);   // 허용된 브라우저에서는 바로
+    if (saved() !== "off") { b.classList.add("call"); turn(true); }   // 허용된 브라우저에서는 접속하자마자
   })();
 
   var toy = document.querySelector(".toy");
