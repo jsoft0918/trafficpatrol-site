@@ -95,7 +95,7 @@
       if (n === 0) { counting = false; go.hidden = false; cd.hidden = true; start(); return; }
       cd.textContent = n--;
       play("tick");
-      setTimeout(tick, 700);
+      setTimeout(tick, 1000);
     })();
   }
 
@@ -168,15 +168,6 @@
   for (var i = 0; i < 4; i++) spawn(i, (0.12 + 0.22 * i) * road.clientWidth);
   go.addEventListener("click", ready);
   q(".again").addEventListener("click", ready);
-  q(".share").addEventListener("click", function () {
-    var text = toy.dataset.share.replace("{n}", caught).replace("{r}", rankText().text), url = toy.dataset.url, b = this;
-    if (navigator.share) navigator.share({ text: text, url: url }).catch(function () {});
-    else navigator.clipboard.writeText(text + " " + url).then(function () {
-      var old = b.textContent;
-      b.textContent = toy.dataset.copied;
-      setTimeout(function () { b.textContent = old; }, 1800);
-    });
-  });
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; loop(); }, { threshold: 0.15 }).observe(toy);
 
   // 도전 단추: 게임 자리로 가서 바로 시작할 수 있게 한다. 휴대전화에서는 아래에 따라다닌다
