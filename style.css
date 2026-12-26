@@ -165,6 +165,7 @@ html:lang(ja) .hero h1{font-size:clamp(2.2rem,4.9vw,3.7rem)}
 .sound.float:active,.sticky:active{top:auto}.sound.float:active{transform:translateY(4px)}
 .float svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .float .horn{fill:currentColor}.float .wave,.float.on .cross{display:none}.float.on .wave{display:inline}.float.on{color:var(--gold)}
+.sound.float.call:not(.on){animation:call 1.4s ease-in-out infinite}@keyframes call{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.sound.float.call{animation:none!important}}
 @media(max-width:860px){.sound.float{right:calc(12px + env(safe-area-inset-right));width:54px;height:54px}.sticky:not([hidden])~.sound.float{bottom:calc(112px + env(safe-area-inset-bottom))}.in-play .sound.float{display:none}.home footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 @media(max-width:860px){.feat,.feat:nth-child(even){grid-template-columns:1fr;gap:1.4rem;padding:1.8rem 1.3rem 0;text-align:center;border-radius:32px}
 .feat .shot,.feat:nth-child(even) .shot{order:0;width:210px;height:250px;margin:0 auto;overflow:hidden;border-bottom:0;border-radius:32px 32px 0 0;padding-bottom:0;box-shadow:none;transform:none}
