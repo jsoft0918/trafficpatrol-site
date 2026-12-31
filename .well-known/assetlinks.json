@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.jsoftcorp.trafficpatrol",
-      "sha256_cert_fingerprints": ["81:E4:C1:7E:A2:4B:0C:55:C5:B6:36:F5:5F:E9:29:E5:17:BA:D1:0F:1C:3F:14:53:9B:E4:E3:5C:21:46:E1:18"]
+      "sha256_cert_fingerprints": ["81:E4:C1:7E:A2:4B:0C:55:C5:B6:36:F5:5F:E9:29:E5:17:BA:D1:0F:1C:3F:14:53:9B:E4:E3:5C:21:46:E1:18", "E4:AA:28:62:27:35:BD:C3:CA:C8:CD:5F:77:F3:F5:86:0F:1E:C5:43:7F:A6:3D:E2:84:24:21:12:BE:7F:86:F7", "D8:4C:35:47:15:48:BF:ED:D7:9D:2D:9A:40:8C:B4:78:49:98:8A:02:E8:7C:80:BC:50:20:B4:57:2B:D1:4D:B7"]
     }
   }
 ]
